@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/monster/monster.gd" id="1_monster"]
+[ext_resource type="Script" path="res://addons/3dEnemyToolkit/FollowTarget.gd" id="2_follow"]
+[ext_resource type="Script" path="res://addons/3dEnemyToolkit/RandomTarget3D.gd" id="3_random"]
+[ext_resource type="Script" path="res://addons/3dEnemyToolkit/SimpleVision3D.gd" id="4_vision"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_monster"]
+radius = 0.3
+height = 2.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_monster"]
+radius = 0.3
+height = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_monster"]
+albedo_color = Color(0.05, 0.02, 0.05, 1)
+roughness = 1.0
+
+[node name="Monster" type="CharacterBody3D" groups=["monster"]]
+script = ExtResource("1_monster")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_monster")
+
+[node name="Geometry" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("CapsuleMesh_monster")
+surface_material_override/0 = SubResource("StandardMaterial3D_monster")
+
+[node name="FollowTarget3D" type="NavigationAgent3D" parent="."]
+script = ExtResource("2_follow")
+Speed = 2.5
+TurnSpeed = 0.25
+ReachTargetMinDistance = 1.5
+
+[node name="RandomTarget3D" type="Node3D" parent="."]
+script = ExtResource("3_random")
+MinRadius = 5.0
+MaxRadius = 15.0
+
+[node name="SimpleVision3D" type="Node3D" parent="."]
+script = ExtResource("4_vision")
+LookUpGroup = "player"
+Distance = 30.0
+BaseWidth = 8.0
+EndWidth = 20.0
+
+[connection signal="navigation_finished" from="FollowTarget3D" to="." method="_on_follow_target_3d_navigation_finished"]
+[connection signal="ReachedTarget" from="FollowTarget3D" to="." method="_on_follow_target_3d_reached_target"]
+[connection signal="GetSight" from="SimpleVision3D" to="." method="_on_simple_vision_3d_get_sight"]
+[connection signal="LostSight" from="SimpleVision3D" to="." method="_on_simple_vision_3d_lost_sight"]

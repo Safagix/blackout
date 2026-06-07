@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/radio_transmitter.gd" id="1_radio"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_radio"]
+size = Vector3(0.4, 0.5, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_radio"]
+albedo_color = Color(0.3, 0.3, 0.35, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_radio"]
+size = Vector3(1.0, 1.0, 1.0)
+
+[node name="RadioTransmitter" type="Area3D" groups=["mission_object"]]
+script = ExtResource("1_radio")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_radio")
+surface_material_override/0 = SubResource("StandardMaterial3D_radio")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_radio")
+
+[node name="IndicatorLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.2
+omni_range = 3.0

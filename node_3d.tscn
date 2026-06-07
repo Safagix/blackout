@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://du3d7kx522jyy"]
+
+[ext_resource type="Script" uid="uid://b46e3mat8dx5" path="res://addons/open-world-database/src/open_world_database.gd" id="1_a202f"]
+
+[node name="Node3D" type="Node3D" unique_id=1696040962]
+
+[node name="OpenWorldDatabase" type="Node" parent="." unique_id=1434856508]
+script = ExtResource("1_a202f")
+metadata/_custom_type_script = "uid://b46e3mat8dx5"

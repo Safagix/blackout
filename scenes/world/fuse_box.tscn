@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/fuse_box.gd" id="1_fuse"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fuse"]
+size = Vector3(0.5, 0.6, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuse"]
+albedo_color = Color(0.4, 0.4, 0.4, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fuse"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[node name="FuseBox" type="Area3D" groups=["mission_object"]]
+script = ExtResource("1_fuse")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_fuse")
+surface_material_override/0 = SubResource("StandardMaterial3D_fuse")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_fuse")
+
+[node name="IndicatorLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.2
+omni_range = 3.0

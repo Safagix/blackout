@@ -1,0 +1,41 @@
+# Godot 4+ .gitignore
+
+# Godot-specific generated
+.godot/
+
+# Temporary files
+*.tmp
+*.tmp.*
+
+# Local tool data
+.alpha/
+.cursorrules
+
+# AI tools (embedded repos)
+ai_tools/
+
+# Archive files (keep extracted versions)
+*.rar
+*.zip
+*.owdb
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Export / build output
+export/
+build/
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# User data (saved at runtime)
+user://
+
+# Logs
+*.log
+godot_start_log.txt

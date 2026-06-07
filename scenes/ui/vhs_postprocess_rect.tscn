@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhn8g5aov4h62"]
+
+[ext_resource type="Shader" path="res://shaders/vhs_postprocess.gdshader" id="1_vhs_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vhs"]
+shader = ExtResource("1_vhs_shader")
+shader_parameter/scanline_count = 240.0
+shader_parameter/grain_amount = 0.05
+shader_parameter/color_depth = 16.0
+
+[node name="VhsPostprocessRect" type="CanvasLayer"]
+layer = 99
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vhs")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
