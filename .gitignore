@@ -36,6 +36,5 @@ build/
 # User data (saved at runtime)
 user://
 
-# Logs
-*.log
-godot_start_log.txt
+# Large audio/suburb file (exceeds GitHub 100MB limit)
+Horror SFX Free/Ambient/Suburban Neighborhood_morning.wav
